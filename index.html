@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Plano Alimentar · Yzzia Rocha 🌿</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --olive:#6B7B3A;
+  --olive-dark:#4E5A28;
+  --olive-mid:#8A9A50;
+  --olive-light:#C8D4A0;
+  --olive-pale:#EEF2E0;
+  --olive-ghost:#F7F9F0;
+  --sage:#9CAF88;
+  --sage-light:#D4E2CB;
+  --sage-pale:#EDF4E8;
+  --gray-900:#2C2C2C;
+  --gray-700:#4A4A4A;
+  --gray-500:#7A7A7A;
+  --gray-300:#C8C8C8;
+  --gray-100:#E8EAE2;
+  --gray-50:#F0F1EC;
+  --blush:#F0E6E6;
+  --blush-mid:#E8C8C8;
+  --lavender:#E8E4F0;
+  --lavender-mid:#C8C0E0;
+  --peach:#F5EDE4;
+  --peach-mid:#E8C8A8;
+  --sky:#E4EEF5;
+  --sky-mid:#B8D4E8;
+  --bg:#EDEEE8;
+  --card:#F7F8F2;
+  --border:#E8EDE0;
+  --border2:#D0D8C0;
+  --text:var(--gray-900);
+  --text2:var(--gray-500);
+  --text3:#A0A8A0;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;}
+
+/* Decorative background */
+.bg-deco{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden;}
+.bg-circle{position:absolute;border-radius:50%;opacity:0.06;}
+
+.app{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:2rem 1.25rem 4rem;}
+
+/* Header */
+.header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border);}
+.logo-wrap{display:flex;align-items:center;gap:14px;}
+.logo-icon{width:52px;height:52px;background:var(--olive-pale);border:1.5px solid var(--olive-light);border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.logo-name{font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:var(--olive-dark);letter-spacing:0.3px;line-height:1.2;}
+.logo-sub{font-size:12px;color:var(--text2);margin-top:3px;letter-spacing:0.3px;}
+.header-right{text-align:right;}
+.header-quote{font-family:'Playfair Display',serif;font-size:13px;font-style:italic;color:var(--olive-mid);max-width:200px;line-height:1.5;}
+.header-tag{display:inline-block;margin-top:8px;font-size:11px;background:var(--olive-pale);color:var(--olive-dark);padding:3px 10px;border-radius:20px;border:1px solid var(--olive-light);}
+
+/* Tabs */
+.tabs{display:flex;gap:6px;margin-bottom:1.75rem;background:var(--gray-100);border-radius:14px;padding:5px;}
+.tab-btn{flex:1;padding:11px 0;font-size:13px;font-weight:500;background:transparent;border:none;cursor:pointer;color:var(--text2);border-radius:10px;display:flex;align-items:center;justify-content:center;gap:8px;transition:all 0.2s;font-family:'DM Sans',sans-serif;letter-spacing:0.2px;}
+.tab-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;}
+.tab-btn.active{background:var(--card);color:var(--olive-dark);box-shadow:0 1px 4px rgba(107,123,58,0.15);border:1px solid var(--border);}
+.tab-btn:not(.active):hover{background:rgba(255,255,255,0.6);color:var(--olive);}
+
+/* Sections */
+.section{display:none;animation:fadeUp 0.3s ease;}
+.section.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* Note bar */
+.note-bar{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--olive-dark);background:var(--olive-ghost);padding:10px 14px;margin-bottom:1.5rem;border-left:3px solid var(--olive-mid);border-radius:0 10px 10px 0;}
+.note-bar svg{width:16px;height:16px;stroke:var(--olive-mid);fill:none;stroke-width:2;stroke-linecap:round;flex-shrink:0;margin-top:1px;}
+
+/* Days */
+.dias-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-bottom:1.5rem;}
+.dia-btn{padding:10px 4px;border-radius:12px;border:1px solid var(--border);background:var(--card);cursor:pointer;text-align:center;transition:all 0.2s;font-family:'DM Sans',sans-serif;}
+.dia-btn:hover{border-color:var(--olive-light);background:var(--olive-ghost);}
+.dia-btn.sel{background:var(--olive);border-color:var(--olive-dark);}
+.dia-btn .de{font-size:17px;display:block;margin-bottom:4px;}
+.dia-btn .dn{font-size:12px;font-weight:500;color:var(--gray-700);}
+.dia-btn.sel .dn{color:#fff;}
+.dia-btn.livre .dn{color:var(--olive-mid);}
+.dia-btn.livre{border-color:var(--olive-light);background:var(--olive-ghost);}
+
+.placeholder{text-align:center;padding:3rem;color:var(--text3);}
+.placeholder .ph-icon{font-size:36px;display:block;margin-bottom:12px;}
+.placeholder p{font-family:'Playfair Display',serif;font-style:italic;font-size:14px;}
+
+.day-header{display:flex;align-items:center;gap:10px;margin-bottom:1.25rem;}
+.day-title{font-family:'Playfair Display',serif;font-size:18px;color:var(--olive-dark);}
+.day-badge{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500;}
+.day-badge.normal{background:var(--sage-pale);color:var(--olive-dark);border:1px solid var(--sage-light);}
+.day-badge.livre{background:var(--peach);color:#8B5E3C;border:1px solid var(--peach-mid);}
+
+.meal-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+@media(max-width:720px){.meal-cards{grid-template-columns:1fr 1fr;}}
+@media(max-width:460px){.meal-cards{grid-template-columns:1fr;}}
+.mc{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;transition:border-color 0.2s,box-shadow 0.2s;}
+.mc:hover{border-color:var(--border2);box-shadow:0 2px 8px rgba(107,123,58,0.08);}
+.mc-accent{height:3px;border-radius:2px;margin-bottom:12px;}
+.mc-label{font-size:10px;font-weight:600;letter-spacing:0.7px;text-transform:uppercase;margin-bottom:3px;}
+.mc-hora{font-size:11px;color:var(--text3);margin-bottom:8px;}
+.mc-title{font-size:12px;font-weight:500;color:var(--gray-700);line-height:1.55;margin-bottom:10px;}
+.mc-divider{height:1px;background:var(--gray-100);margin-bottom:8px;}
+.mc-prep-lbl{font-size:10px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;margin-bottom:5px;}
+.mc-prep{font-size:11px;color:var(--text2);line-height:1.65;}
+.mc-optional{font-size:10px;font-style:italic;color:var(--text3);margin-bottom:6px;}
+
+/* Extra tabs (inner) */
+.inner-tabs{display:flex;gap:5px;margin-bottom:1.25rem;flex-wrap:wrap;}
+.inner-tab{padding:6px 14px;font-size:12px;font-weight:500;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.15s;}
+.inner-tab.active{background:var(--olive);color:#fff;border-color:var(--olive);}
+.inner-tab:not(.active):hover{background:var(--olive-pale);color:var(--olive-dark);}
+.inner-section{display:none;}
+.inner-section.active{display:block;}
+
+/* Pode / Evitar */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:1.25rem;}
+@media(max-width:580px){.two-col{grid-template-columns:1fr;}}
+.rule-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.1rem;}
+.rule-card-title{font-size:13px;font-weight:500;margin-bottom:12px;display:flex;align-items:center;gap:7px;}
+.rule-card-title svg{width:16px;height:16px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.rule-item{display:flex;align-items:flex-start;gap:8px;margin-bottom:9px;font-size:12px;color:var(--gray-700);line-height:1.5;}
+.rule-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:4px;}
+
+/* Hidratação */
+.water-tracker{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.25rem;margin-bottom:1.25rem;}
+.water-title{font-size:14px;font-weight:500;color:var(--gray-700);margin-bottom:4px;display:flex;align-items:center;gap:8px;}
+.water-sub{font-size:12px;color:var(--text2);margin-bottom:1rem;}
+.water-glasses{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem;}
+.glass{width:44px;height:56px;border-radius:6px 6px 10px 10px;border:1.5px solid var(--sky-mid);background:var(--sky);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;transition:all 0.15s;position:relative;overflow:hidden;}
+.glass::before{content:'';position:absolute;bottom:0;left:0;width:100%;height:0;background:var(--olive-light);transition:height 0.3s;border-radius:0 0 8px 8px;}
+.glass.filled::before{height:100%;}
+.glass svg{position:relative;z-index:1;width:20px;height:20px;stroke:var(--sky-mid);fill:none;stroke-width:2;stroke-linecap:round;}
+.glass.filled svg{stroke:var(--olive-dark);}
+.water-count{font-size:13px;color:var(--text2);}
+.water-count span{font-weight:600;color:var(--olive-dark);}
+.tips-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+@media(max-width:480px){.tips-grid{grid-template-columns:1fr;}}
+.tip-card{background:var(--olive-ghost);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:12px;color:var(--gray-700);line-height:1.55;display:flex;gap:8px;}
+.tip-icon{font-size:16px;flex-shrink:0;}
+
+/* Motivação */
+.motiv-hero{background:var(--olive-pale);border:1px solid var(--olive-light);border-radius:16px;padding:1.5rem;margin-bottom:1.25rem;text-align:center;}
+.motiv-hero-quote{font-family:'Playfair Display',serif;font-size:17px;font-style:italic;color:var(--olive-dark);line-height:1.65;margin-bottom:8px;}
+.motiv-hero-attr{font-size:12px;color:var(--olive-mid);}
+.motiv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.25rem;}
+@media(max-width:560px){.motiv-grid{grid-template-columns:1fr;}}
+.motiv-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;}
+.motiv-card-icon{font-size:22px;margin-bottom:8px;}
+.motiv-card-title{font-size:13px;font-weight:500;color:var(--olive-dark);margin-bottom:5px;}
+.motiv-card-text{font-size:12px;color:var(--text2);line-height:1.6;}
+.lembre-card{background:var(--lavender);border:1px solid var(--lavender-mid);border-radius:14px;padding:1.1rem;}
+.lembre-title{font-size:13px;font-weight:500;color:#5A4E7A;margin-bottom:10px;display:flex;align-items:center;gap:7px;}
+.lembre-item{font-size:12px;color:#6B5F8A;line-height:1.6;padding:6px 0;border-bottom:1px solid rgba(200,192,224,0.4);display:flex;gap:8px;align-items:flex-start;}
+.lembre-item:last-child{border-bottom:none;}
+.lembre-item::before{content:'✦';font-size:10px;flex-shrink:0;margin-top:2px;color:#9B8EC4;}
+
+/* Main sections */
+.main-section{display:none;animation:fadeUp 0.3s ease;}
+.main-section.active{display:block;}
+.inner-tabs-wrap{display:flex;gap:6px;margin-bottom:1.5rem;flex-wrap:wrap;}
+.inner-tab{padding:7px 16px;font-size:12px;font-weight:500;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.15s;}
+.inner-tab.active{background:var(--olive);color:#fff;border-color:var(--olive);}
+.inner-tab:not(.active):hover{background:var(--olive-pale);color:var(--olive-dark);}
+
+/* Shopping list */
+.prog-wrap{margin-bottom:1rem;}
+.prog-label{display:flex;justify-content:space-between;font-size:11px;color:var(--text2);margin-bottom:5px;}
+.prog-track{width:100%;height:5px;background:var(--gray-100);border-radius:3px;overflow:hidden;}
+.prog-fill{height:5px;background:var(--olive-mid);border-radius:3px;transition:width 0.4s ease;}
+.summary{display:flex;gap:8px;margin-bottom:1.25rem;}
+.sum-card{flex:1;background:var(--olive-ghost);border:1px solid var(--border);border-radius:10px;padding:10px 12px;}
+.sum-lbl{font-size:11px;color:var(--text2);margin-bottom:3px;}
+.sum-val{font-size:22px;font-weight:600;color:var(--olive-dark);}
+.search-input{flex:1;padding:9px 14px;font-size:13px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-family:'DM Sans',sans-serif;outline:none;transition:border 0.2s;}
+.search-input::placeholder{color:var(--text3);}
+.search-input:focus{border-color:var(--olive-mid);}
+.btn-reset{padding:9px 14px;font-size:12px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;gap:5px;white-space:nowrap;transition:all 0.2s;}
+.btn-reset:hover{background:var(--olive-pale);color:var(--olive-dark);}
+.cat-block{margin-bottom:1.25rem;}
+.cat-head{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;margin-bottom:7px;}
+.cat-head .ci{font-size:16px;}
+.cat-head .ct{font-size:13px;font-weight:500;}
+.cat-head .cc{font-size:11px;margin-left:auto;padding:2px 9px;border-radius:20px;}
+.items-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;}
+@media(max-width:560px){.items-grid{grid-template-columns:1fr;}}
+.item{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--card);border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:border-color 0.15s,opacity 0.2s;}
+.item:hover{border-color:var(--olive-light);}
+.item.done{opacity:0.45;}
+.item.done .iname{text-decoration:line-through;color:var(--text3);}
+.iname{font-size:12px;color:var(--text);}
+.iqty{font-size:11px;font-weight:500;padding:2px 8px;border-radius:20px;white-space:nowrap;margin-left:6px;flex-shrink:0;}
+
+/* Psy elements */
+.psy-brain{position:fixed;right:-60px;top:30%;opacity:0.04;width:220px;height:220px;pointer-events:none;z-index:0;}
+</style>
+</head>
+<body>
+
+<div class="bg-deco">
+  <div class="bg-circle" style="width:500px;height:500px;background:var(--olive-light);top:-200px;right:-150px;"></div>
+  <div class="bg-circle" style="width:350px;height:350px;background:var(--sage-light);bottom:-100px;left:-100px;"></div>
+  <div class="bg-circle" style="width:200px;height:200px;background:var(--lavender-mid);top:40%;left:60%;"></div>
+</div>
+
+<!-- Psychology brain SVG watermark -->
+<svg class="psy-brain" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="var(--olive-dark)">
+  <path d="M50 10c-8 0-15 4-19 10-3-1-6-1-9 1-5 3-7 9-5 14-4 2-7 7-7 12 0 6 4 11 9 13 0 1 0 2 0 3 0 8 6 14 14 14 2 0 4 0 6-1 3 4 7 7 12 7s9-3 12-7c2 1 4 1 6 1 8 0 14-6 14-14 0-1 0-2 0-3 5-2 9-7 9-13 0-5-3-10-7-12 2-5 0-11-5-14-3-2-6-2-9-1C65 14 58 10 50 10z"/>
+</svg>
+
+<div class="app">
+  <header class="header">
+    <div class="logo-wrap">
+      <div class="logo-icon">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="13" cy="10" r="6" stroke="var(--olive)" stroke-width="1.5" fill="none"/>
+          <path d="M8 10c0 0 1 4 5 4s5-4 5-4" stroke="var(--olive-mid)" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <line x1="13" y1="16" x2="13" y2="22" stroke="var(--olive)" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="9" y1="22" x2="17" y2="22" stroke="var(--olive)" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M6 8c-1-1-1-3 0-4" stroke="var(--olive-light)" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+          <path d="M20 8c1-1 1-3 0-4" stroke="var(--olive-light)" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-name">Plano Alimentar · Yzzia Rocha</div>
+        <div class="logo-sub">Foco em emagrecimento saudável 🌿</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="header-quote">"O que você come em particular, aparece em público."</div>
+      <span class="header-tag">Futura psicóloga ✨</span>
+    </div>
+  </header>
+
+  <div class="tabs" id="main-tabs">
+    <button class="tab-btn active" id="main-tab-compras" onclick="switchMain('compras')">
+      <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      Lista de compras
+    </button>
+    <button class="tab-btn" id="main-tab-cardapio" onclick="switchMain('cardapio')">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Cardápio e recomendações
+    </button>
+  </div>
+
+  <!-- MAIN: LISTA DE COMPRAS -->
+  <div class="main-section active" id="main-sec-compras">
+    <div class="note-bar">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      Quantidades estimadas para 30 dias. Clique nos itens para marcar o que já foi comprado.
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-label"><span id="prog-text">0 itens marcados</span><span id="prog-pct">0%</span></div>
+      <div class="prog-track"><div class="prog-fill" id="c-prog" style="width:0%"></div></div>
+    </div>
+    <div class="summary">
+      <div class="sum-card"><div class="sum-lbl">Total de itens</div><div class="sum-val" id="c-total">0</div></div>
+      <div class="sum-card"><div class="sum-lbl">Marcados</div><div class="sum-val" id="c-checked">0</div></div>
+      <div class="sum-card"><div class="sum-lbl">Categorias</div><div class="sum-val">8</div></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:1.25rem;">
+      <input class="search-input" type="text" placeholder="🔍  Buscar item..." id="c-search" oninput="renderCompras()"/>
+      <button class="btn-reset" onclick="resetCompras()">↺ Limpar tudo</button>
+    </div>
+    <div id="c-cats"></div>
+  </div>
+
+  <!-- MAIN: CARDÁPIO -->
+  <div class="main-section" id="main-sec-cardapio">
+    <div class="inner-tabs-wrap">
+      <button class="inner-tab active" id="itab-semana" onclick="switchTab('semana')">🌿 Semana</button>
+      <button class="inner-tab" id="itab-regras" onclick="switchTab('regras')">✅ Pode e evitar</button>
+      <button class="inner-tab" id="itab-agua" onclick="switchTab('agua')">💧 Hidratação</button>
+      <button class="inner-tab" id="itab-motiv" onclick="switchTab('motiv')">❤️ Motivação</button>
+    </div>
+
+  </div>PE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Plano Alimentar · Yzzia Rocha 🌿</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --olive:#6B7B3A;
+  --olive-dark:#4E5A28;
+  --olive-mid:#8A9A50;
+  --olive-light:#C8D4A0;
+  --olive-pale:#EEF2E0;
+  --olive-ghost:#F7F9F0;
+  --sage:#9CAF88;
+  --sage-light:#D4E2CB;
+  --sage-pale:#EDF4E8;
+  --gray-900:#2C2C2C;
+  --gray-700:#4A4A4A;
+  --gray-500:#7A7A7A;
+  --gray-300:#C8C8C8;
+  --gray-100:#E8EAE2;
+  --gray-50:#F0F1EC;
+  --blush:#F0E6E6;
+  --blush-mid:#E8C8C8;
+  --lavender:#E8E4F0;
+  --lavender-mid:#C8C0E0;
+  --peach:#F5EDE4;
+  --peach-mid:#E8C8A8;
+  --sky:#E4EEF5;
+  --sky-mid:#B8D4E8;
+  --bg:#EDEEE8;
+  --card:#F7F8F2;
+  --border:#E8EDE0;
+  --border2:#D0D8C0;
+  --text:var(--gray-900);
+  --text2:var(--gray-500);
+  --text3:#A0A8A0;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;}
+
+/* Decorative background */
+.bg-deco{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden;}
+.bg-circle{position:absolute;border-radius:50%;opacity:0.06;}
+
+.app{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:2rem 1.25rem 4rem;}
+
+/* Header */
+.header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border);}
+.logo-wrap{display:flex;align-items:center;gap:14px;}
+.logo-icon{width:52px;height:52px;background:var(--olive-pale);border:1.5px solid var(--olive-light);border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.logo-name{font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:var(--olive-dark);letter-spacing:0.3px;line-height:1.2;}
+.logo-sub{font-size:12px;color:var(--text2);margin-top:3px;letter-spacing:0.3px;}
+.header-right{text-align:right;}
+.header-quote{font-family:'Playfair Display',serif;font-size:13px;font-style:italic;color:var(--olive-mid);max-width:200px;line-height:1.5;}
+.header-tag{display:inline-block;margin-top:8px;font-size:11px;background:var(--olive-pale);color:var(--olive-dark);padding:3px 10px;border-radius:20px;border:1px solid var(--olive-light);}
+
+/* Tabs */
+.tabs{display:flex;gap:6px;margin-bottom:1.75rem;background:var(--gray-100);border-radius:14px;padding:5px;}
+.tab-btn{flex:1;padding:11px 0;font-size:13px;font-weight:500;background:transparent;border:none;cursor:pointer;color:var(--text2);border-radius:10px;display:flex;align-items:center;justify-content:center;gap:8px;transition:all 0.2s;font-family:'DM Sans',sans-serif;letter-spacing:0.2px;}
+.tab-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;}
+.tab-btn.active{background:var(--card);color:var(--olive-dark);box-shadow:0 1px 4px rgba(107,123,58,0.15);border:1px solid var(--border);}
+.tab-btn:not(.active):hover{background:rgba(255,255,255,0.6);color:var(--olive);}
+
+/* Sections */
+.section{display:none;animation:fadeUp 0.3s ease;}
+.section.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* Note bar */
+.note-bar{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--olive-dark);background:var(--olive-ghost);padding:10px 14px;margin-bottom:1.5rem;border-left:3px solid var(--olive-mid);border-radius:0 10px 10px 0;}
+.note-bar svg{width:16px;height:16px;stroke:var(--olive-mid);fill:none;stroke-width:2;stroke-linecap:round;flex-shrink:0;margin-top:1px;}
+
+/* Days */
+.dias-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-bottom:1.5rem;}
+.dia-btn{padding:10px 4px;border-radius:12px;border:1px solid var(--border);background:var(--card);cursor:pointer;text-align:center;transition:all 0.2s;font-family:'DM Sans',sans-serif;}
+.dia-btn:hover{border-color:var(--olive-light);background:var(--olive-ghost);}
+.dia-btn.sel{background:var(--olive);border-color:var(--olive-dark);}
+.dia-btn .de{font-size:17px;display:block;margin-bottom:4px;}
+.dia-btn .dn{font-size:12px;font-weight:500;color:var(--gray-700);}
+.dia-btn.sel .dn{color:#fff;}
+.dia-btn.livre .dn{color:var(--olive-mid);}
+.dia-btn.livre{border-color:var(--olive-light);background:var(--olive-ghost);}
+
+.placeholder{text-align:center;padding:3rem;color:var(--text3);}
+.placeholder .ph-icon{font-size:36px;display:block;margin-bottom:12px;}
+.placeholder p{font-family:'Playfair Display',serif;font-style:italic;font-size:14px;}
+
+.day-header{display:flex;align-items:center;gap:10px;margin-bottom:1.25rem;}
+.day-title{font-family:'Playfair Display',serif;font-size:18px;color:var(--olive-dark);}
+.day-badge{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500;}
+.day-badge.normal{background:var(--sage-pale);color:var(--olive-dark);border:1px solid var(--sage-light);}
+.day-badge.livre{background:var(--peach);color:#8B5E3C;border:1px solid var(--peach-mid);}
+
+.meal-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+@media(max-width:720px){.meal-cards{grid-template-columns:1fr 1fr;}}
+@media(max-width:460px){.meal-cards{grid-template-columns:1fr;}}
+.mc{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;transition:border-color 0.2s,box-shadow 0.2s;}
+.mc:hover{border-color:var(--border2);box-shadow:0 2px 8px rgba(107,123,58,0.08);}
+.mc-accent{height:3px;border-radius:2px;margin-bottom:12px;}
+.mc-label{font-size:10px;font-weight:600;letter-spacing:0.7px;text-transform:uppercase;margin-bottom:3px;}
+.mc-hora{font-size:11px;color:var(--text3);margin-bottom:8px;}
+.mc-title{font-size:12px;font-weight:500;color:var(--gray-700);line-height:1.55;margin-bottom:10px;}
+.mc-divider{height:1px;background:var(--gray-100);margin-bottom:8px;}
+.mc-prep-lbl{font-size:10px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;margin-bottom:5px;}
+.mc-prep{font-size:11px;color:var(--text2);line-height:1.65;}
+.mc-optional{font-size:10px;font-style:italic;color:var(--text3);margin-bottom:6px;}
+
+/* Extra tabs (inner) */
+.inner-tabs{display:flex;gap:5px;margin-bottom:1.25rem;flex-wrap:wrap;}
+.inner-tab{padding:6px 14px;font-size:12px;font-weight:500;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.15s;}
+.inner-tab.active{background:var(--olive);color:#fff;border-color:var(--olive);}
+.inner-tab:not(.active):hover{background:var(--olive-pale);color:var(--olive-dark);}
+.inner-section{display:none;}
+.inner-section.active{display:block;}
+
+/* Pode / Evitar */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:1.25rem;}
+@media(max-width:580px){.two-col{grid-template-columns:1fr;}}
+.rule-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.1rem;}
+.rule-card-title{font-size:13px;font-weight:500;margin-bottom:12px;display:flex;align-items:center;gap:7px;}
+.rule-card-title svg{width:16px;height:16px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.rule-item{display:flex;align-items:flex-start;gap:8px;margin-bottom:9px;font-size:12px;color:var(--gray-700);line-height:1.5;}
+.rule-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:4px;}
+
+/* Hidratação */
+.water-tracker{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.25rem;margin-bottom:1.25rem;}
+.water-title{font-size:14px;font-weight:500;color:var(--gray-700);margin-bottom:4px;display:flex;align-items:center;gap:8px;}
+.water-sub{font-size:12px;color:var(--text2);margin-bottom:1rem;}
+.water-glasses{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem;}
+.glass{width:44px;height:56px;border-radius:6px 6px 10px 10px;border:1.5px solid var(--sky-mid);background:var(--sky);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;transition:all 0.15s;position:relative;overflow:hidden;}
+.glass::before{content:'';position:absolute;bottom:0;left:0;width:100%;height:0;background:var(--olive-light);transition:height 0.3s;border-radius:0 0 8px 8px;}
+.glass.filled::before{height:100%;}
+.glass svg{position:relative;z-index:1;width:20px;height:20px;stroke:var(--sky-mid);fill:none;stroke-width:2;stroke-linecap:round;}
+.glass.filled svg{stroke:var(--olive-dark);}
+.water-count{font-size:13px;color:var(--text2);}
+.water-count span{font-weight:600;color:var(--olive-dark);}
+.tips-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+@media(max-width:480px){.tips-grid{grid-template-columns:1fr;}}
+.tip-card{background:var(--olive-ghost);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:12px;color:var(--gray-700);line-height:1.55;display:flex;gap:8px;}
+.tip-icon{font-size:16px;flex-shrink:0;}
+
+/* Motivação */
+.motiv-hero{background:var(--olive-pale);border:1px solid var(--olive-light);border-radius:16px;padding:1.5rem;margin-bottom:1.25rem;text-align:center;}
+.motiv-hero-quote{font-family:'Playfair Display',serif;font-size:17px;font-style:italic;color:var(--olive-dark);line-height:1.65;margin-bottom:8px;}
+.motiv-hero-attr{font-size:12px;color:var(--olive-mid);}
+.motiv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.25rem;}
+@media(max-width:560px){.motiv-grid{grid-template-columns:1fr;}}
+.motiv-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;}
+.motiv-card-icon{font-size:22px;margin-bottom:8px;}
+.motiv-card-title{font-size:13px;font-weight:500;color:var(--olive-dark);margin-bottom:5px;}
+.motiv-card-text{font-size:12px;color:var(--text2);line-height:1.6;}
+.lembre-card{background:var(--lavender);border:1px solid var(--lavender-mid);border-radius:14px;padding:1.1rem;}
+.lembre-title{font-size:13px;font-weight:500;color:#5A4E7A;margin-bottom:10px;display:flex;align-items:center;gap:7px;}
+.lembre-item{font-size:12px;color:#6B5F8A;line-height:1.6;padding:6px 0;border-bottom:1px solid rgba(200,192,224,0.4);display:flex;gap:8px;align-items:flex-start;}
+.lembre-item:last-child{border-bottom:none;}
+.lembre-item::before{content:'✦';font-size:10px;flex-shrink:0;margin-top:2px;color:#9B8EC4;}
+
+/* Main sections */
+.main-section{display:none;animation:fadeUp 0.3s ease;}
+.main-section.active{display:block;}
+.inner-tabs-wrap{display:flex;gap:6px;margin-bottom:1.5rem;flex-wrap:wrap;}
+.inner-tab{padding:7px 16px;font-size:12px;font-weight:500;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.15s;}
+.inner-tab.active{background:var(--olive);color:#fff;border-color:var(--olive);}
+.inner-tab:not(.active):hover{background:var(--olive-pale);color:var(--olive-dark);}
+
+/* Shopping list */
+.prog-wrap{margin-bottom:1rem;}
+.prog-label{display:flex;justify-content:space-between;font-size:11px;color:var(--text2);margin-bottom:5px;}
+.prog-track{width:100%;height:5px;background:var(--gray-100);border-radius:3px;overflow:hidden;}
+.prog-fill{height:5px;background:var(--olive-mid);border-radius:3px;transition:width 0.4s ease;}
+.summary{display:flex;gap:8px;margin-bottom:1.25rem;}
+.sum-card{flex:1;background:var(--olive-ghost);border:1px solid var(--border);border-radius:10px;padding:10px 12px;}
+.sum-lbl{font-size:11px;color:var(--text2);margin-bottom:3px;}
+.sum-val{font-size:22px;font-weight:600;color:var(--olive-dark);}
+.search-input{flex:1;padding:9px 14px;font-size:13px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-family:'DM Sans',sans-serif;outline:none;transition:border 0.2s;}
+.search-input::placeholder{color:var(--text3);}
+.search-input:focus{border-color:var(--olive-mid);}
+.btn-reset{padding:9px 14px;font-size:12px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;gap:5px;white-space:nowrap;transition:all 0.2s;}
+.btn-reset:hover{background:var(--olive-pale);color:var(--olive-dark);}
+.cat-block{margin-bottom:1.25rem;}
+.cat-head{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;margin-bottom:7px;}
+.cat-head .ci{font-size:16px;}
+.cat-head .ct{font-size:13px;font-weight:500;}
+.cat-head .cc{font-size:11px;margin-left:auto;padding:2px 9px;border-radius:20px;}
+.items-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;}
+@media(max-width:560px){.items-grid{grid-template-columns:1fr;}}
+.item{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--card);border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:border-color 0.15s,opacity 0.2s;}
+.item:hover{border-color:var(--olive-light);}
+.item.done{opacity:0.45;}
+.item.done .iname{text-decoration:line-through;color:var(--text3);}
+.iname{font-size:12px;color:var(--text);}
+.iqty{font-size:11px;font-weight:500;padding:2px 8px;border-radius:20px;white-space:nowrap;margin-left:6px;flex-shrink:0;}
+
+/* Psy elements */
+.psy-brain{position:fixed;right:-60px;top:30%;opacity:0.04;width:220px;height:220px;pointer-events:none;z-index:0;}
+</style>
+</head>
+<body>
+
+<div class="bg-deco">
+  <div class="bg-circle" style="width:500px;height:500px;background:var(--olive-light);top:-200px;right:-150px;"></div>
+  <div class="bg-circle" style="width:350px;height:350px;background:var(--sage-light);bottom:-100px;left:-100px;"></div>
+  <div class="bg-circle" style="width:200px;height:200px;background:var(--lavender-mid);top:40%;left:60%;"></div>
+</div>
+
+<!-- Psychology brain SVG watermark -->
+<svg class="psy-brain" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="var(--olive-dark)">
+  <path d="M50 10c-8 0-15 4-19 10-3-1-6-1-9 1-5 3-7 9-5 14-4 2-7 7-7 12 0 6 4 11 9 13 0 1 0 2 0 3 0 8 6 14 14 14 2 0 4 0 6-1 3 4 7 7 12 7s9-3 12-7c2 1 4 1 6 1 8 0 14-6 14-14 0-1 0-2 0-3 5-2 9-7 9-13 0-5-3-10-7-12 2-5 0-11-5-14-3-2-6-2-9-1C65 14 58 10 50 10z"/>
+</svg>
+
+<div class="app">
+  <header class="header">
+    <div class="logo-wrap">
+      <div class="logo-icon">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="13" cy="10" r="6" stroke="var(--olive)" stroke-width="1.5" fill="none"/>
+          <path d="M8 10c0 0 1 4 5 4s5-4 5-4" stroke="var(--olive-mid)" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <line x1="13" y1="16" x2="13" y2="22" stroke="var(--olive)" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="9" y1="22" x2="17" y2="22" stroke="var(--olive)" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M6 8c-1-1-1-3 0-4" stroke="var(--olive-light)" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+          <path d="M20 8c1-1 1-3 0-4" stroke="var(--olive-light)" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-name">Plano Alimentar · Yzzia Rocha</div>
+        <div class="logo-sub">Foco em emagrecimento saudável 🌿</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="header-quote">"O que você come em particular, aparece em público."</div>
+      <span class="header-tag">Futura psicóloga ✨</span>
+    </div>
+  </header>
+
+  <div class="tabs" id="main-tabs">
+    <button class="tab-btn active" id="main-tab-compras" onclick="switchMain('compras')">
+      <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      Lista de compras
+    </button>
+    <button class="tab-btn" id="main-tab-cardapio" onclick="switchMain('cardapio')">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Cardápio e recomendações
+    </button>
+  </div>
+
+  <!-- ABA SEMANA -->
+  <div class="section active" id="sec-semana">
+    <div class="note-bar">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      Clique em um dia da semana para ver o cardápio completo com dicas de preparo.
+    </div>
+    <div class="dias-grid" id="dias-grid"></div>
+    <div id="meal-area">
+      <div class="placeholder">
+        <span class="ph-icon">🌿</span>
+        <p>Selecione um dia para ver o cardápio</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABA PODE E EVITAR -->
+  <div class="section" id="sec-regras">
+    <div class="note-bar">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      Equilíbrio é a chave. Nada é proibido para sempre — o que importa é a constância.
+    </div>
+    <div class="two-col">
+      <div class="rule-card">
+        <div class="rule-card-title" style="color:var(--olive-dark);">
+          <svg style="stroke:var(--olive)"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Pode sem culpa
+        </div>
+        <div class="rule-item"><div class="rule-dot" style="background:var(--olive-mid)"></div><div><strong>Refri zero</strong> — até 1 lata por dia, de preferência com as refeições. Não substitui a água.</div></div>
+        <div class="rule-item"><div class="rule-dot" style="background:var(--olive-mid)"></div><div><strong>Chocolate meio amargo</strong> — 1 a 2 quadradinhos por dia (70% cacau ou mais). Vale o prazer!</div></div>
+        <div class="rule-item"><div class="rule-dot" style="background:var(--olive-mid)"></div><div><strong>Frutas à vontade</strong> — banana, mamão, melancia, laranja, maçã. Ótimas opções para lanches.</div></div>
+        <div class="rule-item"><div class="rule-dot" style="background:var(--olive-mid)"></div><div><strong>Saladas livres</strong> — folhas, tomate, pepino, cenoura sem limite. Tempere com azeite e limão.</div></div>
+        <div class="rule-item"><div class="rule-dot" style="background:var(--sage)"></div><div><strong>Dia livre (sábado)</strong> — uma refeição do dia livre para comer o que quiser. Sem culpa!</div></div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-card-title" style="color:#8B3A3A;">
+          <svg style="stroke:#C07070"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          Evitar no dia a dia
+        </div>
+        <div class="rule-item"><div class="rule-dot" style="background:#E8A0A0"></div><div>Frituras e alimentos com muito óleo — coxinha, pastel, batata frita.</div></div>
+        <div class="rule-item"><div class="rule-dot" style="background:#E8A0A0"></div><div>Ultraprocessados — salgadinhos, biscoito recheado, nuggets, embutidos em excesso.</div></div>
+        <div class="rule-item"><div class="rule-dot" style="background:#E8A0A0"></div><div>Refri comum e sucos industrializados — cheios de açúcar.</div></div>
+        <div class="rule-item"><div class="rule-dot" style="background:#E8A0A0"></div><div>Maionese e molhos industrializados em excesso.</div></div>
+        <div class="rule-item"><div class="rule-dot" style="background:#E8A0A0"></div><div>Fast food frequente — ok no dia livre, não todo dia.</div></div>
+        <div class="rule-item"><div class="rule-dot" style="background:#E8A0A0"></div><div>Pular refeições e compensar depois com excesso — prejudica o metabolismo.</div></div>
+      </div>
+    </div>
+    <div class="rule-card" style="background:var(--peach);border-color:var(--peach-mid);">
+      <div class="rule-card-title" style="color:#8B5E3C;">
+        <svg style="stroke:#C48A5A"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        Sábado — dia livre de uma refeição 🎉
+      </div>
+      <div class="rule-item" style="color:#8B5E3C;"><div class="rule-dot" style="background:#E8C8A8"></div><div>Escolha <strong>uma refeição</strong> do dia para comer o que quiser sem culpa — pizza, hambúrguer, açaí.</div></div>
+      <div class="rule-item" style="color:#8B5E3C;"><div class="rule-dot" style="background:#E8C8A8"></div><div>Nas outras refeições do sábado, mantenha o plano normal.</div></div>
+      <div class="rule-item" style="color:#8B5E3C;"><div class="rule-dot" style="background:#E8C8A8"></div><div>Uma refeição livre não estraga a semana. Sem restrição, mas sem exagero no dia inteiro.</div></div>
+    </div>
+  </div>
+
+  <!-- ABA HIDRATAÇÃO -->
+  <div class="section" id="sec-agua">
+    <div class="note-bar">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6 8 4 13 4 16a8 8 0 0016 0c0-3-2-8-8-14z"/></svg>
+      Beba pelo menos 8 copos de água por dia (250ml cada = 2000ml no total).
+    </div>
+    <div class="water-tracker">
+      <div class="water-title">
+        💧 Marcador de copos — hoje
+      </div>
+      <div class="water-sub">Clique nos copos para marcar sua hidratação ao longo do dia</div>
+      <div class="water-glasses" id="water-glasses"></div>
+      <div class="water-count" id="water-count"><span>0</span> de 8 copos tomados hoje</div>
+    </div>
+    <div style="font-size:13px;font-weight:500;color:var(--gray-700);margin-bottom:10px;">💡 Dicas para beber mais água</div>
+    <div class="tips-grid">
+      <div class="tip-card"><span class="tip-icon">🌅</span><div>Comece o dia com 1 copo de água antes de qualquer coisa — antes do café, antes do celular.</div></div>
+      <div class="tip-card"><span class="tip-icon">🎒</span><div>Tenha uma garrafa de 500ml na mesa do estágio. Meta: esvaziá-la 2x por tarde.</div></div>
+      <div class="tip-card"><span class="tip-icon">⏰</span><div>Configure lembretes no celular a cada 1h30 para tomar água — no começo ajuda bastante.</div></div>
+      <div class="tip-card"><span class="tip-icon">🍋</span><div>Água com limão, hortelã ou pepino fica gostosa e estimula a beber mais. Sem açúcar.</div></div>
+      <div class="tip-card"><span class="tip-icon">🥤</span><div>Refri zero conta para a hidratação, mas mantenha no máximo 1 lata para cada 4 copos de água.</div></div>
+      <div class="tip-card"><span class="tip-icon">🌿</span><div>Chás sem açúcar (verde, camomila, hortelã) também contam e trazem benefícios extras.</div></div>
+    </div>
+  </div>
+
+  <!-- ABA MOTIVAÇÃO -->
+  <div class="section" id="sec-motiv">
+    <div class="motiv-hero">
+      <div class="motiv-hero-quote">"Emagrecer sem atividade física é totalmente possível — alimentação representa ~80% do resultado."</div>
+      <div class="motiv-hero-attr">🌿 O seu progresso começa no prato</div>
+    </div>
+    <div class="motiv-grid">
+      <div class="motiv-card">
+        <div class="motiv-card-icon">⚖️</div>
+        <div class="motiv-card-title">Sem cortar tudo</div>
+        <div class="motiv-card-text">Você tem dia livre e pode tomar refri zero. Isso torna o plano sustentável a longo prazo — sem sofrimento.</div>
+      </div>
+      <div class="motiv-card">
+        <div class="motiv-card-icon">✨</div>
+        <div class="motiv-card-title">Mais energia</div>
+        <div class="motiv-card-text">Comer mais verde e fruta melhora o humor e o pique — você vai sentir a diferença em poucas semanas.</div>
+      </div>
+      <div class="motiv-card">
+        <div class="motiv-card-icon">🌸</div>
+        <div class="motiv-card-title">Pele e intestino</div>
+        <div class="motiv-card-text">Mais água e fibras = pele mais bonita e barriga menos inchada. Resultados visíveis rapidinho!</div>
+      </div>
+      <div class="motiv-card">
+        <div class="motiv-card-icon">🎓</div>
+        <div class="motiv-card-title">Ritmo real</div>
+        <div class="motiv-card-text">O plano respeita que você tem estágio e não ama café da manhã — ele é feito para a sua vida real.</div>
+      </div>
+      <div class="motiv-card">
+        <div class="motiv-card-icon">📊</div>
+        <div class="motiv-card-title">Progresso saudável</div>
+        <div class="motiv-card-text">Perda de 0,5 a 1kg por semana é saudável e sustentável. Não precisa ser radical para funcionar.</div>
+      </div>
+      <div class="motiv-card">
+        <div class="motiv-card-icon">🧠</div>
+        <div class="motiv-card-title">Autoconhecimento</div>
+        <div class="motiv-card-text">Anote como você se sente (energia, barriga, humor) a cada semana — os resultados vão além do peso.</div>
+      </div>
+    </div>
+    <div class="lembre-card">
+      <div class="lembre-title">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9B8EC4" stroke-width="2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        Lembre-se sempre
+      </div>
+      <div class="lembre-item">Um dia que fugiu do plano não arruína nada. O que importa é o que você faz na maioria dos dias.</div>
+      <div class="lembre-item">Perda de 0,5 a 1kg por semana é saudável e sustentável — não precisa ser radical para funcionar.</div>
+      <div class="lembre-item">Anote como você se sente (energia, barriga, humor) a cada semana — os resultados vão além do peso na balança.</div>
+      <div class="lembre-item">A psicologia que você estuda também se aplica a você: comportamento, hábito e consistência são a base da mudança.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DIAS = ["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"];
+const DIAS_FULL = ["Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado","Domingo"];
+const EMOJIS = ["🌿","🍃","🌱","🍀","✨","🌸","☀️"];
+const LIVRE = [false,false,false,false,false,true,false];
+
+const MEAL_CFG = {
+  cafe:{label:"Café da manhã",hora:"Opcional · 7–9h",color:"var(--olive-mid)",accent:"var(--olive-light)"},
+  almoco:{label:"Almoço",hora:"12–13h30",color:"var(--olive-dark)",accent:"var(--olive-mid)"},
+  lanche:{label:"Lanche da tarde",hora:"16–17h",color:"var(--sage)",accent:"var(--sage-light)"},
+  jantar:{label:"Jantar",hora:"19–20h",color:"#8B6A3A",accent:"var(--peach-mid)"},
+};
+
+const CARDAPIO = [
+  {
+    cafe:{opt:true,t:"Fruta (banana ou mamão) + iogurte natural sem açúcar",p:"Ou simplesmente pule e tome um copo d'água. O café da manhã é opcional — ouça seu corpo!"},
+    almoco:{t:"Arroz integral ou batata cozida + feijão ou lentilha + frango grelhado ou ovo mexido + salada farta",p:"Monte um prato colorido: folhas + tomate + pepino. Tempere com azeite e limão. Frango grelhado em frigideira antiaderente com ervas — sem óleo em excesso."},
+    lanche:{t:"1 fruta (maçã, laranja, uva) ou iogurte + castanhas",p:"Punhado pequeno de castanhas (5 a 8 unidades). A fruta in natura é sempre a melhor escolha — prática e nutritiva para o estágio."},
+    jantar:{t:"Sopa de legumes ou omelete + salada de folhas à vontade",p:"Aproveite legumes do almoço. Omelete de 2 ovos com temperos. Salada de folhas sem limite — sem carboidrato extra!"},
+  },
+  {
+    cafe:{opt:true,t:"Fruta da estação",p:"Ou pule com um copo d'água. Se não tiver fome, não force — é ok!"},
+    almoco:{t:"Arroz + feijão + peixe assado ou grelhado + cenoura + beterraba cozida + salada verde",p:"Tempere o peixe com limão, alho e ervas. Asse a 200°C por 20 min. Aproveite a beterraba cozida em rodelas."},
+    lanche:{t:"Banana com canela ou mix de frutas pequeno",p:"Banana com canela é rápida, saciante e deliciosa. O mix de frutas pode ser preparado pela manhã e levado ao estágio."},
+    jantar:{t:"Frango desfiado + abobrinha refogada + salada de folhas e tomate cereja",p:"Use o frango do almoço se sobrou — só desfie e refogue brevemente com azeite. Refogue a abobrinha em fatias finas com alho. Leve e sem carboidrato!"},
+  },
+  {
+    cafe:{opt:true,t:"Vitamina de fruta com leite sem açúcar ou apenas fruta e água",p:"Bata uma fruta com leite desnatado ou vegetal. Sem açúcar — a fruta já adoça. Ou coma uma fruta e beba água."},
+    almoco:{t:"Batata doce cozida + frango ao forno com ervas + brócolis ou couve-flor no vapor + salada mista",p:"Tempere o frango com alho, limão, sal, pimenta e ervas. Asse a 200°C por 35 min. Brócolis no vapor por 8 min — fica crocante e verde. Regue tudo com azeite."},
+    lanche:{t:"Iogurte natural + 1 colher de granola sem açúcar ou torrada integral + pasta de amendoim",p:"1 colher de granola é o suficiente. Pasta de amendoim: 1 colher cheia. Proteína + fibra = saciedade prolongada para o estágio."},
+    jantar:{t:"Ovo mexido com espinafre e tomate",p:"Refogue espinafre com alho, acrescente 2 ovos batidos e tomate picado. Rápido, leve e sem carboidrato — perfeito para o fim do dia. Fruta leve de sobremesa se quiser."},
+  },
+  {
+    cafe:{opt:true,t:"Mamão com limão ou pule — tudo bem",p:"Mamão com limão é leve, digestivo e ótimo para o intestino. Se não tiver fome, pular é totalmente válido."},
+    almoco:{t:"Arroz integral + grão de bico + carne magra grelhada + abobrinha + cenoura refogadas + salada verde",p:"Grelhe a carne magra em frigideira bem quente com sal e alecrim. Grão de bico de lata facilita. Refogue abobrinha e cenoura juntas com azeite e alho."},
+    lanche:{t:"Fruta + 1 quadradinho de chocolate meio amargo ou fruta seca",p:"1 quadradinho de chocolate 70% cacau tem antioxidantes e satisfaz a vontade de doce. Damasco e uva-passa: atenção à quantidade, são calóricos."},
+    jantar:{t:"Omelete de 2 ovos + salada de folhas + 1 fruta leve",p:"Omelete simples com o que tiver na geladeira. Salada de folhas à vontade. A fruta fecha o jantar sem pesar. Sem carboidrato — leve para dormir bem!"},
+  },
+  {
+    cafe:{opt:true,t:"Fruta + iogurte natural ou pule normalmente",p:"Sexta leve no café para começar bem o último dia de estágio. Iogurte grego sem açúcar é ótima opção — proteico e saciante."},
+    almoco:{t:"Arroz + feijão + frango grelhado ou atum + salada caprichada (folhas + pepino + milho)",p:"Atum é prático e proteico — escorra o líquido e tempere com limão e ervas. Salada caprichada com bastante folha + pepino + milho verde. Azeite, limão e sal."},
+    lanche:{t:"Abacaxi ou melancia em cubinhos ou iogurte natural",p:"Abacaxi e melancia são leves e hidratantes — perfeitas para o fim de semana chegar! Iogurte natural se preferir algo mais proteico."},
+    jantar:{t:"Frango + legumes assados + salada verde",p:"Aproveite o frango do almoço. Asse legumes (abobrinha, cenoura) com azeite e ervas. Salada verde à vontade. Fechar a semana com leveza!"},
+  },
+  {
+    cafe:{opt:true,t:"Normal ou pule — dia mais relaxado. Fruta, iogurte ou tapioca leve",p:"Sábado é dia livre de uma refeição! Comece como quiser. Sem pressão."},
+    almoco:{t:"🎉 REFEIÇÃO LIVRE — Almoço ou Jantar (sua escolha!)",p:"Coma o que quiser sem culpa — pizza, hambúrguer, açaí. Uma refeição livre não estraga a semana. Aproveite e curta!"},
+    lanche:{t:"Fruta, iogurte ou fruta seca (se quiser)",p:"Lanche leve entre as refeições do sábado — só se tiver vontade."},
+    jantar:{t:"Refeição normal e leve — salada + proteína",p:"A outra refeição do sábado mantém o plano: proteína + salada + legumes. Não precisa compensar — equilíbrio é tudo!"},
+  },
+  {
+    cafe:{opt:true,t:"Fruta + iogurte natural ou ovos mexidos com tomate",p:"Domingo pede um café mais caprichado! Ovos mexidos na frigideira antiaderente com tomate picado e temperos. Prático e gostoso."},
+    almoco:{t:"Arroz + feijão + frango assado ou peixe grelhado + farofa de couve + salada caprichada + fruta",p:"Farofa de couve: refogue couve picada na cebola com azeite. Frango assado com ervas. Fruta leve de sobremesa."},
+    lanche:{t:"Fruta ou iogurte + chocolate meio amargo (1 a 2 quadradinhos)",p:"Mereceu! Fruta + 1-2 quadradinhos de chocolate 70% é o lanche perfeito para recarregar para a semana."},
+    jantar:{t:"Sopa leve de legumes ou sanduíche de pão integral + atum + folhas + fruta",p:"Sopa de legumes variados fecha o domingo com leveza. Ou sanduíche simples de pão integral com atum e folhas de alface. Fruta para finalizar a semana!"},
+  },
+];
+
+const CATS = [
+  {cat:"Frutas e verduras",emoji:"🥦",bg:"#EEF2E0",tc:"#4E5A28",bc:"#C8D4A0",tct:"#4E5A28",items:[
+    {n:"Banana",q:"~30 unidades"},{n:"Mamão",q:"~8 unidades"},
+    {n:"Maçã",q:"~20 unidades"},{n:"Laranja",q:"~20 unidades"},
+    {n:"Uva",q:"~600 g"},{n:"Abacaxi",q:"~4 unidades"},
+    {n:"Melancia",q:"~2 unidades"},{n:"Fruta da estação",q:"à vontade"},
+    {n:"Tomate",q:"~2 kg"},{n:"Pepino",q:"~1,5 kg"},
+    {n:"Cenoura",q:"~1,5 kg"},{n:"Beterraba",q:"~1 kg"},
+    {n:"Abobrinha",q:"~1,5 kg"},{n:"Brócolis",q:"~1 kg"},
+    {n:"Couve-flor",q:"~1 kg"},{n:"Espinafre",q:"~400 g"},
+    {n:"Alface e folhas",q:"~10 maços"},{n:"Tomate cereja",q:"~500 g"},
+    {n:"Milho verde",q:"~4 latas"},{n:"Couve",q:"~4 maços"},
+  ]},
+  {cat:"Proteínas",emoji:"🍗",bg:"#F5EDE4",tc:"#8B5E3C",bc:"#E8C8A8",tct:"#6B3A1A",items:[
+    {n:"Frango (peito ou filé)",q:"~3 kg"},{n:"Peixe (tilápia ou merluza)",q:"~1,5 kg"},
+    {n:"Atum em lata",q:"~8 latas"},{n:"Carne magra (patinho/alcatra)",q:"~1 kg"},
+    {n:"Ovos",q:"~30 unidades"},
+  ]},
+  {cat:"Laticínios",emoji:"🥛",bg:"#EDF4E8",tc:"#3B6D11",bc:"#C0DD97",tct:"#27500A",items:[
+    {n:"Iogurte natural sem açúcar",q:"~12 unidades"},
+    {n:"Leite desnatado ou vegetal",q:"~2 L"},
+  ]},
+  {cat:"Carboidratos",emoji:"🍚",bg:"#FAEEDA",tc:"#854F0B",bc:"#FAC775",tct:"#412402",items:[
+    {n:"Arroz integral",q:"~2 kg"},{n:"Feijão",q:"~1 kg"},
+    {n:"Lentilha",q:"~500 g"},{n:"Grão de bico",q:"~500 g"},
+    {n:"Batata doce",q:"~3 kg"},{n:"Batata inglesa",q:"~1,5 kg"},
+    {n:"Macarrão integral",q:"~500 g"},{n:"Pão integral",q:"~2 pacotes"},
+    {n:"Torrada integral",q:"~1 pacote"},
+  ]},
+  {cat:"Oleaginosas e extras",emoji:"🌰",bg:"#EEF2E0",tc:"#4E5A28",bc:"#C8D4A0",tct:"#4E5A28",items:[
+    {n:"Castanhas (mix)",q:"~200 g"},{n:"Pasta de amendoim",q:"~1 pote"},
+    {n:"Granola sem açúcar",q:"~300 g"},{n:"Damasco seco",q:"~100 g"},
+    {n:"Uva-passa",q:"~100 g"},
+  ]},
+  {cat:"Temperos e óleos",emoji:"🫒",bg:"#EDF4E8",tc:"#3B6D11",bc:"#C0DD97",tct:"#27500A",items:[
+    {n:"Azeite de oliva",q:"~500 ml"},{n:"Alho",q:"~200 g"},
+    {n:"Cebola",q:"~1 kg"},{n:"Limão",q:"~20 unidades"},
+    {n:"Sal",q:"~1 pacote"},{n:"Pimenta do reino",q:"~1 pote"},
+    {n:"Ervas finas (orégano, alecrim)",q:"~2 potes"},{n:"Canela em pó",q:"~1 pote"},
+  ]},
+  {cat:"Bebidas",emoji:"🍵",bg:"#E8E4F0",tc:"#534AB7",bc:"#C8C0E0",tct:"#3C3489",items:[
+    {n:"Chá verde, camomila ou hortelã",q:"~2 caixas"},
+    {n:"Água (garrafa/filtro)",q:"2 L/dia"},
+    {n:"Refri zero",q:"até 1 lata/dia"},
+  ]},
+  {cat:"Doces com equilíbrio",emoji:"🍫",bg:"#FBEAF0",tc:"#993556",bc:"#F4C0D1",tct:"#72243E",items:[
+    {n:"Chocolate meio amargo 70%+",q:"~2 barras"},
+    {n:"Fruta seca (damasco/uva-passa)",q:"~200 g"},
+  ]},
+];
+
+let checked = new Set();
+
+function totalItems(){
+  return CATS.reduce(function(a,c){return a+c.items.length;},0);
+}
+
+function renderCompras(){
+  var f = (document.getElementById('c-search').value||'').toLowerCase();
+  var total = totalItems();
+  document.getElementById('c-total').textContent = total;
+  document.getElementById('c-checked').textContent = checked.size;
+  var pct = Math.round(checked.size/total*100);
+  document.getElementById('c-prog').style.width = pct+'%';
+  document.getElementById('prog-pct').textContent = pct+'%';
+  document.getElementById('prog-text').textContent = checked.size+' de '+total+' itens marcados';
+  var el = document.getElementById('c-cats');
+  el.innerHTML = '';
+  CATS.forEach(function(cat){
+    var items = cat.items.filter(function(i){return i.n.toLowerCase().includes(f);});
+    if(!items.length) return;
+    var d = document.createElement('div'); d.className='cat-block';
+    var h = document.createElement('div'); h.className='cat-head'; h.style.background=cat.bg;
+    h.innerHTML = '<span class="ci">'+cat.emoji+'</span><span class="ct" style="color:'+cat.tc+'">'+cat.cat+'</span><span class="cc" style="background:'+cat.bc+';color:'+cat.tct+'">'+items.length+' itens</span>';
+    var g = document.createElement('div'); g.className='items-grid';
+    items.forEach(function(item){
+      var k = cat.cat+':'+item.n;
+      var e = document.createElement('div');
+      e.className = 'item'+(checked.has(k)?' done':'');
+      e.innerHTML = '<span class="iname">'+item.n+'</span><span class="iqty" style="background:'+cat.bc+';color:'+cat.tct+'">'+item.q+'</span>';
+      e.onclick = function(){
+        if(checked.has(k)) checked.delete(k); else checked.add(k);
+        renderCompras();
+      };
+      g.appendChild(e);
+    });
+    d.appendChild(h); d.appendChild(g); el.appendChild(d);
+  });
+}
+
+function resetCompras(){
+  checked.clear();
+  document.getElementById('c-search').value='';
+  renderCompras();
+}
+
+function switchMain(t){
+  document.getElementById('main-tab-compras').classList.toggle('active', t==='compras');
+  document.getElementById('main-tab-cardapio').classList.toggle('active', t==='cardapio');
+  document.getElementById('main-sec-compras').classList.toggle('active', t==='compras');
+  document.getElementById('main-sec-cardapio').classList.toggle('active', t==='cardapio');
+}
+
+function switchTab(t){
+  var tabs=['semana','regras','agua','motiv'];
+  tabs.forEach(function(s){
+    document.getElementById('itab-'+s).classList.toggle('active', s===t);
+    document.getElementById('sec-'+s).classList.toggle('active', s===t);
+  });
+}
+
+var activeDay = null;
+
+function renderDias(){
+  var el = document.getElementById('dias-grid');
+  var html = '';
+  for(var i=0;i<DIAS.length;i++){
+    html += '<button class="dia-btn'+(activeDay===i?' sel':'')+(LIVRE[i]?' livre':'')+'" onclick="selectDay('+i+')">';
+    html += '<span class="de">'+EMOJIS[i]+'</span>';
+    html += '<span class="dn">'+DIAS[i]+'</span>';
+    html += '</button>';
+  }
+  el.innerHTML = html;
+}
+
+function selectDay(i){
+  activeDay = i;
+  renderDias();
+  var day = CARDAPIO[i];
+  var el = document.getElementById('meal-area');
+  var isLivre = LIVRE[i];
+  var keys = ['cafe','almoco','lanche','jantar'];
+  var cardsHtml = '';
+  keys.forEach(function(k){
+    var m = MEAL_CFG[k];
+    var dm = day[k];
+    cardsHtml += '<div class="mc">';
+    cardsHtml += '<div class="mc-accent" style="background:'+m.accent+'"></div>';
+    cardsHtml += '<div class="mc-label" style="color:'+m.color+'">'+m.label+'</div>';
+    cardsHtml += '<div class="mc-hora">'+m.hora+'</div>';
+    if(dm.opt) cardsHtml += '<div class="mc-optional">✦ Opcional — ouça seu corpo</div>';
+    cardsHtml += '<div class="mc-title">'+dm.t+'</div>';
+    cardsHtml += '<div class="mc-divider"></div>';
+    cardsHtml += '<div class="mc-prep-lbl" style="color:'+m.color+'">Dica de preparo</div>';
+    cardsHtml += '<div class="mc-prep">'+dm.p+'</div>';
+    cardsHtml += '</div>';
+  });
+  el.innerHTML =
+    '<div class="day-header">' +
+      '<div class="day-title">'+EMOJIS[i]+' '+DIAS_FULL[i]+'</div>' +
+      '<span class="day-badge '+(isLivre?'livre':'normal')+'">'+(isLivre?'🎉 Dia livre de uma refeição':'Dia normal')+'</span>' +
+    '</div>' +
+    '<div class="meal-cards">'+cardsHtml+'</div>';
+}
+
+function initWater(){
+  var el = document.getElementById('water-glasses');
+  el.innerHTML = '';
+  for(var i=0;i<8;i++){
+    var g = document.createElement('div');
+    g.className = 'glass';
+    g.title = 'Copo '+(i+1);
+    g.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 2l1 16h6l1-16H8z"/><path d="M6 6h12"/></svg>';
+    g.onclick = (function(btn){
+      return function(){
+        btn.classList.toggle('filled');
+        var count = document.querySelectorAll('.glass.filled').length;
+        document.getElementById('water-count').innerHTML =
+          '<span>'+count+'</span> de 8 copos tomados hoje'+(count>=8?' 🎉 Meta batida!':'');
+      };
+    })(g);
+    el.appendChild(g);
+  }
+}
+
+renderCompras();
+renderDias();
+initWater();
+</script>
+</body>
+</html>
